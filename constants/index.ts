@@ -1,5 +1,8 @@
 // import { CreateAssistantDTO } from "@vapi-ai/web/dist/api";
 // import { z } from "zod";
+
+import z from "zod";
+
 //
 export const mappings = {
   "react.js": "react",
@@ -188,7 +191,23 @@ export const mappings = {
 //   areasForImprovement: z.array(z.string()),
 //   finalAssessment: z.string(),
 // });
-//
+
+
+export const feedbackSchema = z.object({
+  totalScore: z.number(),
+  categoryScores: z.array(
+    z.object({
+      name: z.string(),
+      score: z.number(),
+      comment: z.string(),
+    })
+  ),
+  strengths: z.array(z.string()),
+  areasForImprovement: z.array(z.string()),
+  finalAssessment: z.string(),
+});
+
+
 export const interviewCovers = [
   "/adobe.png",
   "/amazon.png",
